@@ -1,0 +1,15 @@
+vendored_from: https://github.com/sla10132000/hazardhub
+vendored_commit: 0a9bacc9f7ef4a5eb435cca1bac70cd0c9853d00
+vendored_date: 2026-05-27
+
+vendored_paths:
+  - core/backend/ → src/core/backend/
+  - providers/id/backend/ → src/providers/id/backend/
+
+post_vendor_modifications:
+  - src/core/backend/sources/locationiq.py: _get_api_key() を SSM → 環境変数 (LOCATIONIQ_API_KEY) に変更、boto3 依存を削除
+
+sync_instructions:
+  hazardhub 側で上記 paths が更新されたら、該当ファイルを cp -R で上書きし
+  locationiq.py の修正を再適用してから VENDOR_INFO を更新すること。
+  コミットメッセージ: chore(vendor): sync from hazardhub@<hash>
